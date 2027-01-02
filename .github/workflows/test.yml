@@ -20,7 +20,7 @@ jobs:
       id-token: write
     steps:
       - name: Harden Runner
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -69,13 +69,13 @@ jobs:
           echo "$RUNNER_TEMP/terraform-bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/terraform-bin/terraform" version
 
-      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ vars.SANDBOX_APPLY_ROLE }}
           aws-region: us-east-1
 
       - name: Acquire sandbox lock
-        uses: bendoerr-terraform-modules/workflows/.github/actions/sandbox-lock@26d7c7659125f3f91e99649d0360c42992ab797d # v1.4.0
+        uses: bendoerr-terraform-modules/workflows/.github/actions/sandbox-lock@bc561aef844afb95432b3a8e223e8349029becb2 # v1.4.1
         with:
           mode: acquire
           role: reader
@@ -94,7 +94,7 @@ jobs:
 
       - name: Release sandbox lock
         if: always()
-        uses: bendoerr-terraform-modules/workflows/.github/actions/sandbox-lock@26d7c7659125f3f91e99649d0360c42992ab797d # v1.4.0
+        uses: bendoerr-terraform-modules/workflows/.github/actions/sandbox-lock@bc561aef844afb95432b3a8e223e8349029becb2 # v1.4.1
         with:
           mode: release
           role: reader
